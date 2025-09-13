@@ -1,0 +1,38 @@
+/* AI LinkedIn Extension Content Styles */
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Extension indicator styles */
+#ai-linkedin-extension-indicator {
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Notification styles */
+.ai-extension-notification {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+    animation: slideInRight 0.3s ease-out;
+}
+
+/* Highlight active post composer when extension is ready */
+.ai-extension-ready {
+    box-shadow: 0 0 0 2px rgba(0, 119, 181, 0.3) !important;
+    transition: box-shadow 0.2s ease !important;
+}

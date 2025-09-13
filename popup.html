@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI LinkedIn Post Generator</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <h1>AI Post Generator</h1>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="section">
+                <label for="topic-select" class="label">AI/ML Topic</label>
+                <select id="topic-select" class="select">
+                    <option value="">Select a trending topic...</option>
+                    <option value="llm">Large Language Models (LLMs)</option>
+                    <option value="generative-ai">Generative AI</option>
+                    <option value="computer-vision">Computer Vision</option>
+                    <option value="nlp">Natural Language Processing</option>
+                    <option value="machine-learning">Machine Learning</option>
+                    <option value="deep-learning">Deep Learning</option>
+                    <option value="ai-ethics">AI Ethics & Responsible AI</option>
+                    <option value="automation">AI Automation</option>
+                    <option value="ai-tools">AI Tools & Productivity</option>
+                    <option value="custom">Custom Topic</option>
+                </select>
+            </div>
+
+            <div class="section" id="custom-topic-section" style="display: none;">
+                <label for="custom-topic" class="label">Custom Topic</label>
+                <input type="text" id="custom-topic" class="input" placeholder="Enter your custom AI/ML topic...">
+            </div>
+
+            <div class="section">
+                <label for="tone-select" class="label">Tone</label>
+                <select id="tone-select" class="select">
+                    <option value="professional">Professional</option>
+                    <option value="casual">Casual</option>
+                    <option value="enthusiastic">Enthusiastic</option>
+                    <option value="educational">Educational</option>
+                    <option value="thought-leadership">Thought Leadership</option>
+                </select>
+            </div>
+
+            <div class="section">
+                <label for="length-select" class="label">Post Length</label>
+                <select id="length-select" class="select">
+                    <option value="short">Short (1-2 paragraphs)</option>
+                    <option value="medium">Medium (3-4 paragraphs)</option>
+                    <option value="long">Long (5+ paragraphs)</option>
+                </select>
+            </div>
+
+            <div class="section">
+                <label class="label">Include</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="include-hashtags" checked>
+                        <span class="checkmark"></span>
+                        Hashtags
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="include-emojis">
+                        <span class="checkmark"></span>
+                        Emojis
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="include-cta" checked>
+                        <span class="checkmark"></span>
+                        Call to Action
+                    </label>
+                </div>
+            </div>
+
+            <div class="section">
+                <label for="api-key" class="label">OpenAI API Key</label>
+                <input type="password" id="api-key" class="input" placeholder="Enter your OpenAI API key...">
+                <small class="help-text">Your API key is stored locally and never shared</small>
+            </div>
+
+            <button id="generate-btn" class="generate-btn">
+                <span class="btn-text">Generate Post</span>
+                <div class="spinner" style="display: none;"></div>
+            </button>
+
+            <div id="result-section" class="result-section" style="display: none;">
+                <label class="label">Generated Post</label>
+                <textarea id="generated-post" class="textarea" rows="8" placeholder="Your AI-generated post will appear here..."></textarea>
+                <div class="button-group">
+                    <button id="copy-btn" class="secondary-btn">Copy to Clipboard</button>
+                    <button id="insert-btn" class="primary-btn">Insert to LinkedIn</button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Powered by AI • Stay ahead of trends</p>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
